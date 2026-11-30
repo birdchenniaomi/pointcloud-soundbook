@@ -1,0 +1,8 @@
+{
+  "id": "east-market",
+  "title": "東門菜市場角落",
+  "sceneLabel": "scene 03",
+  "subtitle": "point cloud · soundscape",
+  "model": "./scenes/east-market.ply",
+  "pointSize": 0.1945
+}
