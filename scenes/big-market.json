@@ -4,5 +4,22 @@
   "sceneLabel": "scene 01",
   "subtitle": "point cloud · soundscape",
   "model": "./scenes/big-market.ply",
-  "pointSize": 0.1792
+  "pointSize": 0.1792,
+  "focus": [
+    2.086667,
+    -20.380982,
+    -2.058751
+  ],
+  "cameraPosition": [
+    -1.532911,
+    -31.312565,
+    -0.353534
+  ],
+  "cameraUp": [
+    0.008003,
+    0.180413,
+    0.983558
+  ],
+  "glowStrength": 0.35,
+  "glowRadius": 0.45
 }
