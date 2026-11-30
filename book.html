@@ -90,7 +90,7 @@ function render() {
   }
 }
 function curlSheet(step, front, back) {
-  const count = 28;
+  const count = 36;
   const sheet = document.createElement('div');
   sheet.className = 'turn' + (step < 0 ? ' reverse' : '');
   const strips = Array.from({length: count}, (_, i) => {
@@ -117,13 +117,14 @@ function curlSheet(step, front, back) {
     let start;
     function frame(time) {
       start ??= time;
-      const t = Math.min(1, (time - start) / 680);
+      const t = Math.min(1, (time - start) / 1360);
       const progress = t * t * (3 - 2 * t);
-      const bend = Math.sin(Math.PI * progress) * 0.94;
+      const curl = Math.sin(Math.PI * progress);
+      const bend = Math.min(2.95 * curl, 2 * Math.PI * Math.min(progress, 1 - progress));
       let x = 0, z = 0;
       strips.forEach((strip, i) => {
         const angle = Math.PI * progress + bend * ((i + 0.5) / count - 0.5);
-        const light = Math.exp(-Math.pow((angle - 0.97) / 0.34, 2)) * bend * 0.42;
+        const light = Math.exp(-Math.pow((angle - 0.97) / 0.34, 2)) * curl * 0.42;
         const shade = Math.abs(Math.sin(angle)) * 0.20;
         strip.style.transform = `translate3d(${step * x}px,0,${z}px) rotateY(${-step * angle}rad)`;
         strip.style.setProperty('--reflection', `linear-gradient(158deg,rgba(255,255,255,${light}),rgba(0,0,0,${shade}))`);
