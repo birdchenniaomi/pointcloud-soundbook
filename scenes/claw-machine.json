@@ -4,5 +4,22 @@
   "sceneLabel": "scene 02",
   "subtitle": "point cloud · soundscape",
   "model": "./claw-machine.ply",
-  "pointSize": 0.1454
+  "pointSize": 0.1454,
+  "focus": [
+    8.829621,
+    -13.144302,
+    -5.354907
+  ],
+  "cameraPosition": [
+    8.654496,
+    -33.071604,
+    -0.761681
+  ],
+  "cameraUp": [
+    0,
+    0,
+    1
+  ],
+  "glowStrength": 1.01,
+  "glowRadius": 0.45
 }
