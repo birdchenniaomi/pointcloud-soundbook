@@ -1,0 +1,8 @@
+{
+  "id": "big-market",
+  "title": "大菜市巷弄",
+  "sceneLabel": "scene 01",
+  "subtitle": "point cloud · soundscape",
+  "model": "./scenes/big-market.ply",
+  "pointSize": 0.1792
+}

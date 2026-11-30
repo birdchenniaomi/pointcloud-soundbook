@@ -1,6 +1,18 @@
 {
-  "defaultScene": "flower",
+  "defaultScene": "big-market",
   "scenes": [
+    {
+      "id": "big-market",
+      "config": "./scenes/big-market.json"
+    },
+    {
+      "id": "claw-machine",
+      "config": "./scenes/claw-machine.json"
+    },
+    {
+      "id": "east-market",
+      "config": "./scenes/east-market.json"
+    },
     {
       "id": "flower",
       "config": "./scenes/flower/config.json"
