@@ -4,5 +4,22 @@
   "sceneLabel": "scene 03",
   "subtitle": "point cloud · soundscape",
   "model": "./scenes/east-market.ply",
-  "pointSize": 0.1945
+  "pointSize": 0.1945,
+  "focus": [
+    5.550629,
+    -3.974449,
+    -6.308839
+  ],
+  "cameraPosition": [
+    5.237879,
+    -28.97632,
+    -0.089904
+  ],
+  "cameraUp": [
+    0,
+    0,
+    1
+  ],
+  "glowStrength": 0.35,
+  "glowRadius": 0.45
 }
