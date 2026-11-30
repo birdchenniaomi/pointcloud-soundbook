@@ -21,5 +21,7 @@
     1
   ],
   "glowStrength": 1.01,
-  "glowRadius": 0.45
+  "glowRadius": 0.45,
+  "sound": "./scenes/claw-machine-bgm.mp3",
+  "soundType": "audio/mpeg"
 }

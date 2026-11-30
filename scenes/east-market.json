@@ -21,5 +21,7 @@
     1
   ],
   "glowStrength": 0.35,
-  "glowRadius": 0.45
+  "glowRadius": 0.45,
+  "sound": "./scenes/east-market-bgm.mp3",
+  "soundType": "audio/mpeg"
 }
