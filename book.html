@@ -29,6 +29,11 @@ main{display:grid;place-items:center;padding:1.4rem 1rem;overflow:hidden}
 .face{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 3px 16px #0005}
 .face:after{background:linear-gradient(90deg,#0003,transparent 12%)}
 .face.back{transform:rotateY(180deg)}
+.leaf:not([hidden])::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(121deg,transparent 28%,#fff1 47%,#fff0 66%)}
+.turn{transform-origin:center;transform-style:preserve-3d}
+.strip{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.strip .face{overflow:hidden;box-shadow:none;background-repeat:no-repeat}
+.strip .face::after{background:var(--reflection,transparent)}
 footer{justify-content:center}
 output{min-width:7ch;text-align:center;color:#cbcdbf;font-variant-numeric:tabular-nums}
 @media(max-width:640px) and (orientation:portrait){.book{width:min(92vw,105vh);aspect-ratio:148/105}.leaf{width:100%}.left{display:none}.leaf[hidden]{display:none}.book.closed .right:not([hidden]){transform:none}.turn{width:100%;left:0}.turn.reverse{left:0}}
@@ -84,14 +89,52 @@ function render() {
     if (n >= 1 && n <= pageCount) new Image().src = source(n);
   }
 }
-function face(kind, n) {
-  const side = document.createElement('div');
-  side.className = 'face ' + kind;
-  const image = document.createElement('img');
-  if (n) image.src = source(n);
-  image.alt = '';
-  side.append(image);
-  return side;
+function curlSheet(step, front, back) {
+  const count = 28;
+  const sheet = document.createElement('div');
+  sheet.className = 'turn' + (step < 0 ? ' reverse' : '');
+  const strips = Array.from({length: count}, (_, i) => {
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+    strip.style.width = 100 / count + '%';
+    strip.style.transformOrigin = step > 0 ? 'left center' : 'right center';
+    strip.style[step > 0 ? 'left' : 'right'] = '0';
+    for (const [kind, number] of [['front', front], ['back', back]]) {
+      const face = document.createElement('div');
+      face.className = 'face ' + kind;
+      const column = (step > 0) === (kind === 'front') ? i : count - 1 - i;
+      face.style.backgroundImage = 'url("' + source(number) + '")';
+      face.style.backgroundSize = (count * 100) + '% 100%';
+      face.style.backgroundPosition = (column * 100 / (count - 1)) + '% 0';
+      strip.append(face);
+    }
+    sheet.append(strip);
+    return strip;
+  });
+  book.append(sheet);
+  const width = sheet.offsetWidth / count;
+  return new Promise(resolve => {
+    let start;
+    function frame(time) {
+      start ??= time;
+      const t = Math.min(1, (time - start) / 680);
+      const progress = t * t * (3 - 2 * t);
+      const bend = Math.sin(Math.PI * progress) * 0.94;
+      let x = 0, z = 0;
+      strips.forEach((strip, i) => {
+        const angle = Math.PI * progress + bend * ((i + 0.5) / count - 0.5);
+        const light = Math.exp(-Math.pow((angle - 0.97) / 0.34, 2)) * bend * 0.42;
+        const shade = Math.abs(Math.sin(angle)) * 0.20;
+        strip.style.transform = `translate3d(${step * x}px,0,${z}px) rotateY(${-step * angle}rad)`;
+        strip.style.setProperty('--reflection', `linear-gradient(158deg,rgba(255,255,255,${light}),rgba(0,0,0,${shade}))`);
+        x += Math.cos(angle) * width;
+        z += Math.sin(angle) * width;
+      });
+      if (t < 1) requestAnimationFrame(frame);
+      else { sheet.remove(); resolve(); }
+    }
+    requestAnimationFrame(frame);
+  });
 }
 async function flip(step) {
   if (busy) return;
@@ -107,16 +150,10 @@ async function flip(step) {
     return;
   }
   busy = true;
-  const sheet = document.createElement('div');
-  sheet.className = 'turn' + (step < 0 ? ' reverse' : '');
-  sheet.append(face('front', step > 0 ? b : a), face('back', step > 0 ? c : d));
   show(step > 0 ? right : left, step > 0 ? d : c);
-  book.append(sheet);
   try {
-    await sheet.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(' + (-180 * step) + 'deg)'}],
-      {duration:520,easing:'ease-in-out',fill:'forwards'}).finished;
+    await curlSheet(step, step > 0 ? b : a, step > 0 ? c : d);
   } finally {
-    sheet.remove();
     page = target;
     busy = false;
     render();
