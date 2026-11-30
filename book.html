@@ -96,7 +96,9 @@ function curlSheet(step, front, back) {
   const strips = Array.from({length: count}, (_, i) => {
     const strip = document.createElement('div');
     strip.className = 'strip';
-    strip.style.width = 100 / count + '%';
+    // Cover rasterization gaps without changing the curl geometry or outer edge.
+    const overlap = i < count - 1 ? 0.9 : 0;
+    strip.style.width = `calc(${100 / count}% + ${overlap}px)`;
     strip.style.transformOrigin = step > 0 ? 'left center' : 'right center';
     strip.style[step > 0 ? 'left' : 'right'] = '0';
     for (const [kind, number] of [['front', front], ['back', back]]) {
@@ -112,7 +114,7 @@ function curlSheet(step, front, back) {
     return strip;
   });
   book.append(sheet);
-  const width = sheet.offsetWidth / count;
+  const width = sheet.getBoundingClientRect().width / count;
   return new Promise(resolve => {
     let start;
     function frame(time) {
