@@ -1,0 +1,8 @@
+{
+  "id": "claw-machine",
+  "title": "夾娃娃機店",
+  "sceneLabel": "scene 02",
+  "subtitle": "point cloud · soundscape",
+  "model": "./scenes/claw-machine.ply",
+  "pointSize": 0.1454
+}
