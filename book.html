@@ -145,19 +145,20 @@ async function flip(step) {
   if (target < 1 || target > pageCount) return;
   const [a, b] = pages(page);
   const [c, d] = pages(target);
-  const canAnimate = !reducedMotion.matches && !mobile.matches && page > 1 &&
-    page < pageCount && target > 1 && target < pageCount;
+  const singlePage = mobile.matches;
+  const interiorSpread = page > 1 && page < pageCount && target > 1 && target < pageCount;
+  const canAnimate = !reducedMotion.matches && (singlePage || interiorSpread);
   if (!canAnimate) {
     page = target;
     render();
     return;
   }
   busy = true;
-  show(step > 0 ? right : left, step > 0 ? d : c);
+  show(singlePage || step > 0 ? right : left, singlePage || step > 0 ? d : c);
   try {
-    await curlSheet(step, step > 0 ? b : a, step > 0 ? c : d);
+    await curlSheet(step, singlePage || step > 0 ? b : a, singlePage || step < 0 ? d : c);
   } finally {
-    page = target;
+    page = !mobile.matches && target > 1 && target % 2 ? target - 1 : target;
     busy = false;
     render();
   }
@@ -180,6 +181,7 @@ book.addEventListener('pointerup', event => {
   else if (page === 1) flip(1);
 });
 mobile.addEventListener('change', () => {
+  if (busy) return;
   if (!mobile.matches && page > 1 && page % 2) page -= 1;
   render();
 });
