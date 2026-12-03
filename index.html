@@ -4,7 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#070808" />
-  <title>Point Cloud Sound Book</title>
+  <title>點雲聲景 Point Cloud Soundscapes｜互動影音體驗</title>
+  <meta name="description" content="《點雲聲景》是 Bird Chen 的網頁互動影音作品。探索臺南大菜市巷弄、夾娃娃機店與菜市場角落的 3D 點雲，切換視角並開啟場景聲音。" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="HiFbaAg-9fsTzHFVSVKO7fuMd_5_uyt_Myo7AgpBC3c" />
+  <link rel="canonical" href="https://pointcloud-soundbook.birdchen.workers.dev/" />
+  <style>
+    #projectName { margin:0 0 .35rem; color:#fff; font:600 .8rem/1.4 system-ui,sans-serif; letter-spacing:.04em; text-shadow:0 2px 8px #000; }
+    #rightsBtn, #rightsNotice button { padding:.35rem .65rem; border:1px solid #75807d; border-radius:.45rem; background:#17201fee; color:#fff; font:.8rem/1.4 system-ui,sans-serif; cursor:pointer; }
+    #rightsBtn { margin-top:.45rem; pointer-events:auto; }
+    #rightsNotice { box-sizing:border-box; width:min(32rem,calc(100% - 2rem)); max-height:calc(100% - 2rem); overflow:auto; border:1px solid #75807d; border-radius:1rem; padding:clamp(1.1rem,4vw,1.85rem); background:#111817; color:#f5f8f7; font:1rem/1.65 system-ui,sans-serif; }
+    #rightsNotice::backdrop { background:#090b0bd9; }
+    #rightsNotice h2 { margin:0 0 .8rem; font-size:1.4rem; }
+    #rightsNotice dl { margin:0; }
+    #rightsNotice dt { margin-top:.85rem; font-weight:700; color:#caf1e7; }
+    #rightsNotice dd { margin:.16rem 0 0; }
+    #rightsNotice form { margin:1.1rem 0 0; text-align:right; }
+  </style>
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
@@ -15,11 +31,13 @@
     <div id="viewer" aria-label="3D 點雲瀏覽器"></div>
 
     <header class="meta">
+      <p id="projectName">點雲聲景｜互動影音體驗</p>
       <button id="sceneMenuBtn" class="title-button" type="button" aria-expanded="false">
         <h1 id="sceneTitle">loading</h1>
       </button>
       <p id="sceneGps"></p>
       <p id="sceneDate"></p>
+      <button id="rightsBtn" type="button" aria-haspopup="dialog" aria-controls="rightsNotice">版權聲明</button>
     </header>
 
     <aside id="sceneDrawer" class="scene-drawer" hidden>
@@ -57,6 +75,19 @@
     <div id="errorBox" class="error" hidden></div>
     <audio id="soundtrack" preload="metadata" loop></audio>
   </main>
+  <dialog id="rightsNotice" aria-labelledby="rightsTitle">
+    <h2 id="rightsTitle">版權聲明</h2>
+    <dl>
+      <dt>作品</dt><dd>《點雲聲景》Point Cloud Soundscapes｜創作：Bird Chen</dd>
+      <dt>網頁互動影音體驗</dt><dd>觀眾可旋轉視角、探索 3D 點雲場景，並開啟聲音，體驗臺南日常空間的影像與聲景。</dd>
+      <dt>場景影音導覽短片</dt><dd>以穿越點雲場景的畫面搭配聲音製成短片，預計每支約 2–3 分鐘。影音出版由「正在動映」負責，發行計畫進行中。</dd>
+      <dt>素材授權</dt><dd>個別素材如另有授權標示，仍依其原有授權條款。</dd>
+    </dl>
+    <form method="dialog"><button type="submit">關閉</button></form>
+  </dialog>
+  <script>
+    document.getElementById('rightsBtn').addEventListener('click', () => document.getElementById('rightsNotice').showModal());
+  </script>
   <script type="module" src="./viewer.js"></script>
 </body>
 </html>
